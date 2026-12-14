@@ -1,0 +1,15 @@
+name: bound_b200_062
+description: Bound is a small daily habit tracker with a checklist and streaks.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
