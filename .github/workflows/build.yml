@@ -19,6 +19,16 @@ on:
         required: false
         type: string
         default: flutter_app
+      app_name:
+        description: Human app name shown on the device
+        required: false
+        type: string
+        default: ''
+      design_style:
+        description: Visual direction slug
+        required: false
+        type: string
+        default: material3
 
 permissions:
   contents: write
@@ -35,6 +45,8 @@ jobs:
     env:
       APP_DIR: ${{ inputs.app_dir }}
       DART_NAME: ${{ inputs.dart_name }}
+      APP_NAME: ${{ inputs.app_name }}
+      DESIGN_STYLE: ${{ inputs.design_style }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -86,6 +98,20 @@ jobs:
             sed -i '/<manifest /a\
                 <uses-permission android:name="android.permission.INTERNET"/>' "$MAN"
           fi
+          # Display name comes from the user's plan, never the dart package slug.
+          LABEL="${APP_NAME:-$DART_NAME}"
+          LABEL="$LABEL" python3 - <<'PY'
+          import os, re
+          from xml.sax.saxutils import escape
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          label = escape(os.environ['LABEL'])
+          s = re.sub(r'android:label="[^"]*"', 'android:label="' + label + '"', s, count=1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          # Launcher icons from the PNGs the factory/agent generated.
+          flutter pub get > /dev/null
+          dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
           # Release signing: decode the upload keystore + write key.properties.
           # Absent secrets → the gradle patch below is skipped and the build
           # falls back to debug signing (never fails a build over this).
