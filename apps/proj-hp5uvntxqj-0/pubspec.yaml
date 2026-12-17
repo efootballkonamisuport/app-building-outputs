@@ -1,0 +1,17 @@
+name: flutter_app
+description: عادتي، تطبيق عربي لتتبع العادات اليومية يعمل دون اتصال.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image: ^4.3.0
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
