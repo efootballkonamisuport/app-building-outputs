@@ -1,0 +1,20 @@
+name: load_test_11
+description: A simple habit tracker with a daily checklist.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
+  image: ^4.13.0
+
+flutter:
+  uses-material-design: true
