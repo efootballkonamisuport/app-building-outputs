@@ -1,0 +1,10 @@
+flutter_launcher_icons:
+  android: "launcher_icon"
+  # Generated apps are Android-only (no ios/ scaffold). Asking the tool to
+  # overwrite iOS icons crashes it with PathNotFoundException and fails the
+  # whole build after the Android icons were already generated successfully.
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 26
