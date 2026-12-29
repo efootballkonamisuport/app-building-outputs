@@ -1,0 +1,22 @@
+name: flutter_app
+description: تطبيق متجر إلكتروني محلي مع دخول بالبريد، ودفع عبر فوري أو ماي كاش بإرفاق إشعار التحويل، وموافقة المسؤول على الطلبات.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  image: ^4.13.1
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
