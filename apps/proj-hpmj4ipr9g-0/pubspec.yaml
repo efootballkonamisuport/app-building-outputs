@@ -1,0 +1,22 @@
+name: study_notes
+description: "مفكرة مراجعات: دفتر دراسة عربي محلي للخلاصات والتصنيفات والبحث."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
+  image: ^4.13.1
+
+flutter:
+  uses-material-design: true
